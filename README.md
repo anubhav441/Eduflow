@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 EduFlow: Next-Gen Student Dashboard
+
+A high-performance, futuristic learning dashboard prototype built for the Frontend Intern Challenge. This project focuses on hardware-accelerated animations, zero layout shifts, and efficient server-rendered data fetching.
+
+**Live Demo:** [Insert your Vercel URL here]  
+**Database:** Supabase (PostgreSQL)
+
+---
+
+## 🛠️ Tech Stack & Constraints
+- **Framework:** Next.js 15 (App Router)
+- **Database/BaaS:** Supabase
+- **Styling:** Tailwind CSS v4 (Neo-Minimalist Light Theme)
+- **Animations:** Framer Motion (Strict Requirement)
+- **Icons:** Lucide React
+- **Type Safety:** TypeScript
+
+---
+
+## 🧠 Architecture & Design Decisions
+
+### 1. Data Architecture (Server-First)
+I implemented **Next.js Server Components (RSC)** to fetch course data directly from the Supabase PostgreSQL database.
+- **Why:** This ensures that the data is ready before the page is even sent to the client, reducing "waterfall" loading and improving SEO.
+- **Security:** All database interactions happen on the server, keeping API keys secure.
+
+### 2. Zero Layout Shift (ZLS) Strategy
+To ensure a premium user experience:
+- I created a dedicated `loading.tsx` file that serves as a **Skeleton Loader**.
+- The skeletons are mathematically aligned with the **Bento Grid** dimensions, ensuring the page does not "jump" or shift when the live data hydrates.
+
+### 3. High-Fidelity Animations
+Following the "New Edge" design requirement, I utilized **Framer Motion** with the following optimizations:
+- **Spring Physics:** Used non-linear springs (`stiffness: 260`, `damping: 20`) for a more natural, organic feel.
+- **GPU Acceleration:** All animations focus exclusively on `opacity` and `transform` properties to trigger hardware acceleration and prevent browser repaints.
+- **Layout Animations:** The sidebar uses `layoutId` for the background highlight, allowing the active state to "snap" smoothly between navigation items.
+- **Staggered Entrance:** Course cards use a dynamic delay based on their array index to create a sequential fade-in effect.
+
+### 4. Responsive Bento Design
+- **Desktop:** A sophisticated 4-column Bento grid with integrated data visualizations.
+- **Tablet:** 2-column layout with a collapsed, icon-only sidebar.
+- **Mobile:** Single-column vertical stack with a bottom-docked navigation bar for better ergonomics.
+
+---
+
+## 🚀 Local Setup
+
+# Student Dashboard
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the Repository
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/your-username/student-dashboard.git
+cd student-dashboard
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install Dependencies
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Configure Environment Variables
 
-## Learn More
+Create a `.env.local` file in the project root and add the following variables:
 
-To learn more about Next.js, take a look at the following resources:
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> **Note:** Ensure that the Supabase URL does **not** include a trailing slash (`/`) or the `/rest/v1` path.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 4. Run the Development Server
 
-## Deploy on Vercel
+```bash
+npx next dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 5. Open the Application
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+After the server starts, open your browser and navigate to:
+
+```text
+http://localhost:3000
+```
+
+The application should now be running locally.
